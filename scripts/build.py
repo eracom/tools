@@ -118,10 +118,10 @@ def load_outils(mots, createurs):
 
         kw = [str(k) for k in as_list(fm.get('mots-cles'))]
         for k in kw:
-            if k not in mots: errors.append(f'{n} : mot-clé « {k} » absent de mots-cles.yml')
+            if k not in mots: errors.append(f'{n} : mot-clé « {k} » absent de mots-cles.yml (clés possibles : {", ".join(mots)})')
         cr = [str(c) for c in as_list(fm.get('createurs'))]
         for c in cr:
-            if c not in createurs: errors.append(f'{n} : créateur « {c} » absent de createurs.yml')
+            if c not in createurs: errors.append(f'{n} : créateur « {c} » absent de createurs.yml (clés possibles : {", ".join(createurs)} ; pour un nom libre, utiliser le champ auteur)')
 
         if not body: errors.append(f'{n} : description manquante (texte sous l\'en-tête)')
         elif len(body) > DESC_MAX: warnings.append(f'{n} : description longue ({len(body)} caractères, viser {DESC_MAX} max)')
