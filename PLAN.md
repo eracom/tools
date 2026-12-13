@@ -159,17 +159,17 @@ Le filtre « Créateur » affiche : chaque enseignant·e (type `staff`), puis «
 - [x] `src/template.html` : premier gabarit dans le style de la planche (filtres 2 groupes, hash URL, compteurs, fil d'Ariane, cartes, « bientôt »)
 - [x] Polices Space Mono + Space Grotesk auto-hébergées (`fonts/`, OFL)
 - [x] `README.md` (ajouter un outil), `AGENTS.md`, `.gitignore` (`dist/`)
-- [ ] `.github/workflows/pages.yml` et `.github/pull_request_template.md` : à placer à la main
-- [ ] Vérifier dans *Settings → Pages* que la source est **GitHub Actions**
-- [ ] Compléter les `# À VÉRIFIER` des fiches (créateurs, dates) et le nom complet de `ms` dans `createurs.yml`
+- [x] `.github/workflows/pages.yml` et `.github/pull_request_template.md` : à placer à la main
+- [x] Vérifier dans *Settings → Pages* que la source est **GitHub Actions**
+- [x] Compléter les `# À VÉRIFIER` des fiches (créateurs, dates) et le nom complet de `ms` dans `createurs.yml`
 
-### Étape 2 · Contenu (2–3 h, en parallèle)
+### Étape 2 · Contenu
 - [ ] Toutes les fiches de l'inventaire
 - [ ] Captures d'écran au format commun, converties en WebP
 - [ ] Récolte des outils ID460 (+ textes des élèves)
 
-### Étape 3 · Design (½ jour)
-Référence : https://specimens.eracom.ch/s3/space-mono/ (planche spécimen Space Mono, éracomTypothèque).
+### Étape 3 · Design
+Référence : https://specimens.eracom.ch/s3/space-mono/ (planche spécimen Space Mono, eracom Typothèque).
 
 **Ce qu'on reprend de l'image**
 - **Trois couleurs** : blanc, noir, **un jaune pur** (≈ `#FFED00`) comme seul accent. Pas d'autre couleur, pas de dégradé.
