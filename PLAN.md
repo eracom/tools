@@ -22,7 +22,7 @@
 - **Tri par défaut : plus récents d'abord** → champ `date` obligatoire dans chaque fiche.
 - **Images libres** : chaque auteur fournit le visuel qu'il veut → la carte impose le cadre (ratio fixe, `object-fit: cover`), pas l'image.
 - **Code : même architecture que le glossaire IMD** (fiches .md, build.py, gabarit unique, chemins relatifs).
-- **Visuel : inspiré de `inspiration-visuels/Graf_L_SpaceMono_web.webp`** (voir §3).
+- **Visuel : inspiré de la planche Space Mono** https://specimens.eracom.ch/s3/space-mono/ (voir §3).
 - **Contributions** : collègues **et élèves** via pull request GitHub (les élèves ont un compte). La relecture se fait dans la PR ; `build.py --check` tourne automatiquement sur chaque PR.
 - **Outils « à venir »** : carte grisée « bientôt », sans lien.
 - **Outils ID460** : la description est rédigée par l'élève, relue par l'enseignant·e dans la PR. Le nom de l'élève ou de la classe est affiché **seulement si l'élève le souhaite** (champ `choisi-par` facultatif).
@@ -63,7 +63,7 @@ tools/
 id: class-icons-generator
 titre: "Générateur d'icônes"
 url: https://code.eracom-pedagogique.ch/class-icons-generator/
-createurs: [adrien-cater]
+createurs: [ac]
 mots-cles: [production, print, visuel]
 statut: en-ligne
 date: 2025-09-01
@@ -113,7 +113,7 @@ Liste fermée : un mot-clé inconnu dans une fiche = **erreur au build** (évite
 ### `createurs.yml`
 ```yaml
 ms:            { nom: "MS",            type: staff }
-adrien-cater:  { nom: "Adrien Cater",  type: staff }
+ac:  { nom: "AC",  type: staff }
 eleves:        { nom: "Élèves",        type: students }
 autres:        { nom: "Autres",        type: other }
 ```
@@ -138,7 +138,7 @@ Le filtre « Créateur » affiche : chaque enseignant·e (type `staff`), puis «
 
 | id | Titre | Mots-clés | Créateurs | Statut | Image | Texte |
 |----|-------|-----------|-----------|--------|-------|-------|
-| class-icons-generator | Générateur d'icônes | production, visuel | adrien-cater | en-ligne | ☐ | ☐ |
+| class-icons-generator | Générateur d'icônes | production, visuel | ac | en-ligne | ☐ | ☐ |
 | planche-contact-video | Planche-contact vidéo | production, video | ? | en-ligne | ☐ | ☐ |
 | type-selector | Type-selector | typo | ? | a-venir | ☐ | ☐ |
 | fontes | Navigateur de fontes | typo | ? | en-ligne | ☐ | ☐ |
@@ -149,15 +149,19 @@ Le filtre « Créateur » affiche : chaque enseignant·e (type `staff`), puis «
 | project-status | project-status | pedagogie | ? | a-venir | ☐ | ☐ |
 | (ID460 ×n) | à récolter | … | eleves | en-ligne | ☐ | ☐ |
 
-À récolter : créateurs manquants, liste des outils ID460 (V. Belet / J. Boucheteil / A. Cater / I. Gulizia).
+À récolter : créateurs manquants, liste des outils ID460.
 
 ## 5. Étapes
 
-### Étape 1 · Squelette technique (½ jour)
-- [ ] `mots-cles.yml`, `createurs.yml`, 3–4 fiches réelles + images
-- [ ] `scripts/build.py` : lecture des fiches, vérifications (id = fichier, mots-clés et créateurs connus, champs obligatoires, image présente, URL valide), `--check`, écriture de `dist/`
-- [ ] `.github/workflows/pages.yml` (copie de celui du glossaire) ; vérifier dans *Settings → Pages* que la source est **GitHub Actions**
-- [ ] `.gitignore` : ajouter `dist/`
+### Étape 1 · Squelette technique — fait (13.12.2026)
+- [x] `mots-cles.yml`, `createurs.yml`, 9 fiches (les 6 outils en ligne + 3 « à venir »), sans images pour l'instant
+- [x] `scripts/build.py` : vérifications (id = fichier, champs, mots-clés et créateurs connus, statut, date, URL, image présente / < 500 Ko, longueur de description), `--check`, écriture de `dist/`
+- [x] `src/template.html` : premier gabarit dans le style de la planche (filtres 2 groupes, hash URL, compteurs, fil d'Ariane, cartes, « bientôt »)
+- [x] Polices Space Mono + Space Grotesk auto-hébergées (`fonts/`, OFL)
+- [x] `README.md` (ajouter un outil), `AGENTS.md`, `.gitignore` (`dist/`)
+- [ ] `.github/workflows/pages.yml` et `.github/pull_request_template.md` : à placer à la main
+- [ ] Vérifier dans *Settings → Pages* que la source est **GitHub Actions**
+- [ ] Compléter les `# À VÉRIFIER` des fiches (créateurs, dates) et le nom complet de `ms` dans `createurs.yml`
 
 ### Étape 2 · Contenu (2–3 h, en parallèle)
 - [ ] Toutes les fiches de l'inventaire
@@ -165,7 +169,7 @@ Le filtre « Créateur » affiche : chaque enseignant·e (type `staff`), puis «
 - [ ] Récolte des outils ID460 (+ textes des élèves)
 
 ### Étape 3 · Design (½ jour)
-Référence : `../inspiration-visuels/Graf_L_SpaceMono_web.webp` (planche spécimen Space Mono, éracomTypothèque).
+Référence : https://specimens.eracom.ch/s3/space-mono/ (planche spécimen Space Mono, éracomTypothèque).
 
 **Ce qu'on reprend de l'image**
 - **Trois couleurs** : blanc, noir, **un jaune pur** (≈ `#FFED00`) comme seul accent. Pas d'autre couleur, pas de dégradé.

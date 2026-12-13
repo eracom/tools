@@ -1,0 +1,15 @@
+# Créateurs : clé (utilisée dans les fiches, champ createurs) → nom affiché et type.
+# type : staff (enseignant·e Eracom), students (élèves Eracom), other (autres)
+# Filtre « Créateur » : d'abord les staff (dans l'ordre ci-dessous), puis students, puis other.
+ms:
+  nom: "MS"            # À COMPLÉTER : nom complet
+  type: staff
+ac:
+  nom: "AC"
+  type: staff
+eleves:
+  nom: "Élèves"
+  type: students
+autres:
+  nom: "Autres"
+  type: other

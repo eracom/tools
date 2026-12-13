@@ -1,0 +1,11 @@
+# Mots-clés : clé (utilisée dans les fiches, champ mots-cles) → libellé affiché.
+# Liste fermée : un mot-clé absent d'ici fait échouer le build.
+# L'ordre ici est l'ordre des boutons de filtre.
+production: Production
+typo: Typo
+visuel: Visuel
+video: Vidéo
+print: Print
+web: Web
+utilitaires: Utilitaires
+pedagogie: Pédagogie

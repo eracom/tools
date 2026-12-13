@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eracom Tools</title>
+<meta name="description" content="Les outils créés par les enseignant·es de l'Eracom et les outils choisis par les élèves.">
+<meta property="og:title" content="Eracom Tools">
+<meta property="og:description" content="Les outils créés par les enseignant·es de l'Eracom et les outils choisis par les élèves.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffed00'/%3E%3Cpath d='M6 10l10 12 10-12' fill='none' stroke='%23000' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+/* Direction visuelle : planche Space Mono, https://specimens.eracom.ch/s3/space-mono/
+   Blanc, noir, un seul jaune. Space Mono pour titres et interface, Space Grotesk pour les textes. */
+@font-face { font-family: "Space Mono"; src: url("fonts/SpaceMono-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Mono"; src: url("fonts/SpaceMono-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Mono"; src: url("fonts/SpaceMono-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("fonts/SpaceGrotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+
+:root {
+  --blanc: #fff;
+  --noir: #000;
+  --jaune: #ffed00;
+  --gris: #8a8a8a;
+  --mono: "Space Mono", ui-monospace, monospace;
+  --sans: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --marge: clamp(1rem, 3.5vw, 2.5rem);
+  --filet: 4px;
+  --chevron-bas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='18' viewBox='0 0 24 18'%3E%3Cpath d='M3 3l9 11 9-11' fill='none' stroke='%23000' stroke-width='3.6' stroke-linejoin='miter'/%3E%3C/svg%3E");
+  --chevron-haut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='18' viewBox='0 0 24 18'%3E%3Cpath d='M3 15l9-11 9 11' fill='none' stroke='%23000' stroke-width='3.6' stroke-linejoin='miter'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--blanc); color: var(--noir); font-family: var(--sans); font-size: 1.0625rem; line-height: 1.35; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--noir); outline-offset: 2px; box-shadow: 0 0 0 6px var(--jaune); }
+
+/* Frises de chevrons */
+.frise { height: 18px; background: var(--chevron-bas) repeat-x left center / 24px 18px; margin: 0; border: 0; }
+.frise.haut { background-image: var(--chevron-haut); }
+
+/* Faisceaux jaunes */
+.faisceau { position: absolute; z-index: -1; pointer-events: none; fill: var(--jaune); }
+
+/* En-tête */
+header { position: relative; isolation: isolate; padding: clamp(1.5rem, 4vw, 3rem) var(--marge) clamp(2rem, 5vw, 4rem); overflow: hidden; }
+header .faisceau { inset: auto 0 0 0; width: 100%; height: 75%; }
+h1 { font-family: var(--mono); font-weight: 400; font-size: clamp(3rem, 12.5vw, 11.5rem); line-height: .92; letter-spacing: -.03em; margin: 0 0 clamp(1.5rem, 4vw, 3rem); }
+.intro { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem var(--marge); max-width: 70rem; }
+.intro p { margin: 0; }
+
+/* Filtres */
+.filtres { padding: 0 var(--marge); }
+.rangee { display: grid; grid-template-columns: 11rem 1fr; gap: .6rem 1rem; align-items: start; padding: 1rem 0; border-top: var(--filet) solid var(--noir); }
+.rangee:last-child { border-bottom: var(--filet) solid var(--noir); }
+.rangee h2 { font-family: var(--mono); font-weight: 700; font-size: 1rem; margin: .45rem 0 0; }
+.boutons { display: flex; flex-wrap: wrap; gap: .5rem; }
+.filtre { font-family: var(--mono); font-size: .9375rem; background: var(--blanc); border: 2px solid var(--noir); padding: .3rem .7rem; cursor: pointer; line-height: 1.2; }
+.filtre .n { font-size: .75em; vertical-align: super; margin-left: .25em; }
+.filtre:hover { background: var(--noir); color: var(--blanc); }
+.filtre[aria-pressed="true"] { background: var(--jaune); color: var(--noir); }
+.filtre.vide { opacity: .3; }
+.filtre .type { font-size: .75em; color: var(--gris); }
+.filtre:hover .type { color: inherit; }
+
+/* Fil d'Ariane avec dossiers */
+.chemin { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; padding: 1.25rem var(--marge); font-family: var(--mono); font-size: .875rem; }
+.dossier { display: inline-flex; align-items: center; gap: .45rem; }
+.dossier svg { width: 30px; height: 24px; flex: none; fill: var(--jaune); }
+.fleche { font-size: 1.25rem; }
+.compte { margin-left: auto; }
+.reinit { font-family: var(--mono); font-size: .875rem; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.reinit[hidden] { display: none; }
+
+/* Grille */
+main { position: relative; isolation: isolate; padding: 1rem var(--marge) 4rem; overflow: hidden; }
+main .faisceau { top: 8rem; left: 0; width: 100%; height: min(70rem, 90%); }
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2.75rem var(--marge); }
+.vide-msg { font-family: var(--mono); padding: 3rem 0; }
+.vide-msg button { font-family: var(--mono); background: var(--jaune); border: 2px solid var(--noir); padding: .3rem .7rem; cursor: pointer; }
+
+/* Carte */
+.carte { position: relative; display: flex; flex-direction: column; gap: .5rem; }
+.carte[hidden] { display: none; }
+.cadre { position: relative; aspect-ratio: 16 / 10; background: var(--blanc); border: 2px solid var(--noir); overflow: hidden; }
+.cadre img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cadre::after { content: ""; position: absolute; inset: 0; background: var(--jaune); mix-blend-mode: multiply; opacity: 0; transition: opacity .15s; }
+.carte:not(.bientot):hover .cadre::after, .carte:not(.bientot):focus-within .cadre::after { opacity: 1; }
+.remplace { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: .2rem .6rem; font-family: var(--mono); font-weight: 700; font-size: clamp(4rem, 9vw, 6.5rem); line-height: .8; letter-spacing: -.04em; overflow: hidden; }
+.ligne-titre { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: .4rem; }
+.carte h3 { font-family: var(--sans); font-weight: 500; font-size: 1.375rem; line-height: 1.15; margin: 0; }
+.carte h3 a { text-decoration: none; }
+.carte h3 a::after { content: ""; position: absolute; inset: 0; z-index: 0; }
+.carte h3 a:focus-visible { outline: none; box-shadow: none; }
+.carte:has(h3 a:focus-visible) { outline: 3px solid var(--noir); outline-offset: 6px; }
+.carte time { font-family: var(--mono); font-size: .8125rem; white-space: nowrap; }
+.desc { margin: 0; }
+.meta { font-family: var(--mono); font-size: .8125rem; display: flex; flex-wrap: wrap; gap: .2rem .6rem; align-items: baseline; }
+.meta button, .meta a, .tags button { position: relative; z-index: 1; }
+.lien-texte { background: none; border: 0; padding: 0; font-family: var(--mono); font-size: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; cursor: pointer; }
+.lien-texte:hover { background: var(--jaune); }
+.tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+.tag { font-family: var(--mono); font-size: .75rem; background: var(--blanc); border: 1.5px solid var(--noir); padding: .05rem .45rem; cursor: pointer; }
+.tag:hover, .tag[aria-pressed="true"] { background: var(--jaune); }
+.etiquette { position: absolute; top: .6rem; left: .6rem; z-index: 1; font-family: var(--mono); font-weight: 700; font-size: .8125rem; background: var(--noir); color: var(--blanc); padding: .15rem .5rem; }
+.bientot .cadre img, .bientot .remplace { filter: grayscale(1); opacity: .35; }
+.bientot h3, .bientot .desc { color: #555; }
+
+/* Pied de page */
+footer { padding: 1.5rem var(--marge) 2.5rem; font-family: var(--mono); font-size: .875rem; display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between; }
+footer p { margin: 0; }
+
+@media (max-width: 40rem) {
+  .rangee { grid-template-columns: 1fr; }
+  .rangee h2 { margin: 0; }
+  .compte { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .cadre::after { transition: none; } }
+</style>
+</head>
+<body>
+<div class="frise" aria-hidden="true"></div>
+<header>
+  <svg class="faisceau" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,62 100,0 100,100 0,88"/></svg>
+  <h1>Eracom Tools</h1>
+  <div class="intro">
+    <p>Des outils créés par les enseignant·es de l'Eracom pour la production, la typographie et la pédagogie.</p>
+    <p>Et des outils choisis par les élèves dans le projet Digital Tool (ID460, 1<sup>re</sup> année). Filtre par mot-clé et par créateur ; l'adresse de la page garde ta sélection.</p>
+  </div>
+</header>
+<div class="frise haut" aria-hidden="true"></div>
+
+<section class="filtres" aria-label="Filtres">
+  <div class="rangee"><h2 id="t-mots">Mots-clés</h2><div class="boutons" id="f-mots" role="group" aria-labelledby="t-mots"></div></div>
+  <div class="rangee"><h2 id="t-createurs">Créateur·rices</h2><div class="boutons" id="f-createurs" role="group" aria-labelledby="t-createurs"></div></div>
+</section>
+
+<nav class="chemin" aria-label="Sélection en cours">
+  <span id="chemin" class="dossier-liste" style="display:contents"></span>
+  <span class="compte" id="compte" aria-live="polite"></span>
+  <button class="reinit" id="reinit" type="button" hidden>Tout afficher</button>
+</nav>
+
+<main>
+  <svg class="faisceau" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,48 100,70 0,22"/></svg>
+  <div class="grille" id="grille"></div>
+  <p class="vide-msg" id="vide" hidden>Aucun outil pour cette combinaison. <button type="button" id="vide-reinit">Tout afficher</button></p>
+</main>
+
+<div class="frise" aria-hidden="true"></div>
+<footer>
+  <p><a href="https://github.com/eracom/tools#ajouter-un-outil">Proposer un outil ↗</a></p>
+  <p><a href="https://github.com/eracom/tools">Code sur GitHub ↗</a></p>
+  <p>Space Mono (Colophon Foundry) et Space Grotesk (Florian Karsten), licence OFL</p>
+</footer>
+
+<script>
+const DATA = __DATA__;
+const MOTS = DATA.motsCles, CREA = DATA.createurs, OUTILS = DATA.outils;
+const ORDRE_TYPES = ['staff', 'students', 'other'];
+const ordreCrea = Object.keys(CREA).sort((a, b) => ORDRE_TYPES.indexOf(CREA[a].type) - ORDRE_TYPES.indexOf(CREA[b].type));
+const etat = { mots: new Set(), createurs: new Set() };
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmtDate = d => d ? new Intl.DateTimeFormat('fr-CH', { month: 'short', year: 'numeric' }).format(new Date(d + 'T12:00')) : '';
+const DOSSIER = '<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M0 3a3 3 0 0 1 3-3h8l3 3h13a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3z"/></svg>';
+
+/* Correspondance : OU dans un groupe, ET entre les groupes */
+const garde = (o, mots = etat.mots, crea = etat.createurs) =>
+  (!mots.size || o.motsCles.some(k => mots.has(k))) && (!crea.size || o.createurs.some(c => crea.has(c)));
+
+/* Boutons de filtre */
+function boutons() {
+  document.getElementById('f-mots').innerHTML = Object.entries(MOTS).map(([k, lib]) =>
+    `<button type="button" class="filtre" data-groupe="mots" data-val="${esc(k)}" aria-pressed="false">${esc(lib)}<span class="n"></span></button>`).join('');
+  document.getElementById('f-createurs').innerHTML = ordreCrea.map(c =>
+    `<button type="button" class="filtre" data-groupe="createurs" data-val="${esc(c)}" aria-pressed="false">${esc(CREA[c].nom)}<span class="n"></span></button>`).join('');
+}
+
+/* Cartes */
+function carte(o) {
+  const bientot = o.statut === 'a-venir';
+  const initiales = o.titre.replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2);
+  const visuel = o.image
+    ? `<img src="${esc(o.image)}" alt="" loading="lazy" decoding="async">`
+    : `<span class="remplace" aria-hidden="true">${esc(initiales)}</span>`;
+  const titre = bientot || !o.url
+    ? esc(o.titre)
+    : `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.titre)} <span aria-hidden="true">↗</span></a>`;
+  const crea = o.createurs.map(c => `<button type="button" class="lien-texte" data-groupe="createurs" data-val="${esc(c)}">${esc(CREA[c]?.nom ?? c)}</button>`).join(', ');
+  const meta = [
+    o.auteur ? `<span>${esc(o.auteur)}</span>` : '',
+    `<span>${crea}</span>`,
+    o.choisiPar ? `<span>choisi par ${esc(o.choisiPar)}</span>` : '',
+    o.video ? `<a href="${esc(o.video)}" target="_blank" rel="noopener">▶ vidéo</a>` : '',
+  ].filter(Boolean).join('<span aria-hidden="true">·</span>');
+  const tags = o.motsCles.map(k => `<button type="button" class="tag" data-groupe="mots" data-val="${esc(k)}" aria-pressed="false">${esc(MOTS[k] ?? k)}</button>`).join('');
+  return `<article class="carte${bientot ? ' bientot' : ''}" data-id="${esc(o.id)}" style="view-transition-name:c-${esc(o.id)}">
+    <div class="cadre">${visuel}${bientot ? '<span class="etiquette">bientôt</span>' : ''}</div>
+    <div class="ligne-titre"><h3>${titre}</h3><time datetime="${esc(o.date)}">${esc(fmtDate(o.date))}</time></div>
+    <p class="desc">${esc(o.description)}</p>
+    <div class="meta">${meta}</div>
+    <div class="tags">${tags}</div>
+  </article>`;
+}
+
+/* URL : #mots-cles=typo,video&createurs=ms */
+function lireHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const lire = (cle, ref) => new Set((p.get(cle) || '').split(',').filter(v => v in ref));
+  etat.mots = lire('mots-cles', MOTS);
+  etat.createurs = lire('createurs', CREA);
+}
+function ecrireHash() {
+  const parts = [];
+  if (etat.mots.size) parts.push('mots-cles=' + [...etat.mots].join(','));
+  if (etat.createurs.size) parts.push('createurs=' + [...etat.createurs].join(','));
+  history.replaceState(null, '', parts.length ? '#' + parts.join('&') : location.pathname + location.search);
+}
+
+/* Affichage */
+function afficher() {
+  let n = 0;
+  document.querySelectorAll('.carte').forEach(el => {
+    const ok = garde(OUTILS.find(o => o.id === el.dataset.id));
+    el.hidden = !ok; if (ok) n++;
+  });
+  document.querySelectorAll('[data-groupe][aria-pressed]').forEach(b => {
+    const actif = etat[b.dataset.groupe].has(b.dataset.val);
+    b.setAttribute('aria-pressed', actif);
+    const span = b.querySelector('.n');
+    if (span) {
+      const v = b.dataset.val;
+      const c = b.dataset.groupe === 'mots'
+        ? OUTILS.filter(o => o.motsCles.includes(v) && garde(o, new Set())).length
+        : OUTILS.filter(o => o.createurs.includes(v) && garde(o, etat.mots, new Set())).length;
+      span.textContent = c;
+      b.classList.toggle('vide', c === 0 && !actif);
+    }
+  });
+  const morceaux = ['Tools'];
+  if (etat.mots.size) morceaux.push([...etat.mots].map(k => MOTS[k]).join(' + '));
+  if (etat.createurs.size) morceaux.push([...etat.createurs].map(c => CREA[c].nom).join(' + '));
+  document.getElementById('chemin').innerHTML = morceaux.map(m => `<span class="dossier">${DOSSIER}${esc(m)}</span>`).join('<span class="fleche" aria-hidden="true">→</span>');
+  document.getElementById('compte').textContent = `${n} outil${n > 1 ? 's' : ''}`;
+  document.getElementById('reinit').hidden = !(etat.mots.size || etat.createurs.size);
+  document.getElementById('vide').hidden = n > 0;
+}
+function transition(fn) {
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (document.startViewTransition && !calme) document.startViewTransition(fn); else fn();
+}
+function basculer(groupe, val) {
+  transition(() => {
+    etat[groupe].has(val) ? etat[groupe].delete(val) : etat[groupe].add(val);
+    ecrireHash(); afficher();
+  });
+}
+function toutAfficher() {
+  transition(() => { etat.mots.clear(); etat.createurs.clear(); ecrireHash(); afficher(); });
+}
+
+boutons();
+document.getElementById('grille').innerHTML = OUTILS.map(carte).join('');
+lireHash(); afficher();
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-groupe]');
+  if (b) { basculer(b.dataset.groupe, b.dataset.val); return; }
+  if (e.target.closest('#reinit, #vide-reinit')) toutAfficher();
+});
+addEventListener('hashchange', () => { lireHash(); afficher(); });
+</script>
+</body>
+</html>
