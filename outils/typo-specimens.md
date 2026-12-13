@@ -1,5 +1,5 @@
 ---
-id: specimens
+id: typo-specimens
 titre: "Galerie de spécimens"
 url: https://specimens.eracom.ch/
 auteur: "Classes de l'Eracom"

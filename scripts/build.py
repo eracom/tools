@@ -99,7 +99,7 @@ def load_outils(mots, createurs):
             errors.append(f'{n} : champ « {k} » inconnu (attendu : {", ".join(REQUIRED + OPTIONAL)})')
 
         tid = str(fm.get('id', ''))
-        if tid != f.stem: errors.append(f'{n} : id « {tid} » différent du nom du fichier « {f.stem} »')
+        if tid != f.stem: errors.append(f'{n} : id « {tid} » différent du nom du fichier « {f.stem} » (mettre id: {f.stem}, ou renommer le fichier)')
         if not ID_RE.match(f.stem): errors.append(f'{n} : nom de fichier invalide (minuscules, chiffres, tirets)')
 
         statut = fm.get('statut')
@@ -145,7 +145,7 @@ def load_outils(mots, createurs):
     ids = {o['id'] for o in outils}
     for p in sorted((ROOT / 'images').glob('*')):
         if p.suffix.lower() in IMG_EXT and p.stem not in ids:
-            warnings.append(f'images/{p.name} : aucune fiche outils/{p.stem}.md')
+            warnings.append(f'images/{p.name} : aucun outil avec l\'id « {p.stem} » (l\'image doit porter le même nom que l\'id de la fiche)')
 
     # plus récents d'abord ; les outils « à venir » à la fin
     outils.sort(key=lambda o: (o['date'], o['titre'].lower()), reverse=True)
