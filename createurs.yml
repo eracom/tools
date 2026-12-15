@@ -2,7 +2,7 @@
 # type : staff (enseignant·e Eracom), students (élèves Eracom), other (autres)
 # Filtre « Créateur » : d'abord les staff (dans l'ordre ci-dessous), puis students, puis other.
 ms:
-  nom: "MS"            # À COMPLÉTER : nom complet
+  nom: "MS"
   type: staff
 ac:
   nom: "AC"
