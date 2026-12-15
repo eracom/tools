@@ -136,17 +136,20 @@ Le filtre « Créateur » affiche : chaque enseignant·e (type `staff`), puis «
 
 ## 4. Inventaire initial (v1)
 
+État au 15.12.2026 : 10 fiches, 10 images, 0 erreur au build.
+
 | id | Titre | Mots-clés | Créateurs | Statut | Image | Texte |
 |----|-------|-----------|-----------|--------|-------|-------|
-| class-icons-generator | Générateur d'icônes | production, visuel | ac | en-ligne | ☐ | ☐ |
-| planche-contact-video | Planche-contact vidéo | production, video | ? | en-ligne | ☐ | ☐ |
-| type-selector | Type-selector | typo | ? | a-venir | ☐ | ☐ |
-| fontes | Navigateur de fontes | typo | ? | en-ligne | ☐ | ☐ |
-| typo | Typo (site d'infos) | typo, pedagogie | ? | en-ligne | ☐ | ☐ |
-| specimens | Galerie de spécimens | typo, print | ? | en-ligne | ☐ | ☐ |
-| framer-copypasta | Copy-paste for Framer | utilitaires, web | ? | en-ligne | ☐ | ☐ |
-| eval-tool | eval-tool | pedagogie | ? | a-venir | ☐ | ☐ |
-| project-status | project-status | pedagogie | ? | a-venir | ☐ | ☐ |
+| class-icons-generator | Générateur d'icônes de classe | production, visuel | ac | en-ligne | ☑ | ☑ |
+| planche-contact-video | Planche-contact vidéo | production, video, print | ms | en-ligne | ☑ | ☑ |
+| font-selector | Font-selector (ex-Type-selector) | typo | ms | en-ligne | ☑ | ☑ |
+| fontes | Typothèque — navigateur de fontes | typo | eleves | en-ligne | ☑ | ☑ |
+| typo | Typo Eracom — infos | typo, pedagogie | ms | en-ligne | ☑ | ☑ |
+| typo-specimens | Galerie de spécimens | typo, print, visuel | eleves | en-ligne | ☑ | ☑ |
+| framer-copypasta | Copy-paste for Framer | utilitaires, web | ms | en-ligne | ☑ | ☑ |
+| glossaire-imd | Glossaire IMD | pedagogie | ms | en-ligne | ☑ | ☑ |
+| eval-tool | eval-tool | pedagogie | ms | a-venir | ☑ | ☐ à compléter |
+| project-status | project-status | pedagogie | ms | a-venir | ☑ | ☐ à compléter |
 | (ID460 ×n) | à récolter | … | eleves | en-ligne | ☐ | ☐ |
 
 À récolter : créateurs manquants, liste des outils ID460.
@@ -164,8 +167,8 @@ Le filtre « Créateur » affiche : chaque enseignant·e (type `staff`), puis «
 - [x] Compléter les `# À VÉRIFIER` des fiches (créateurs, dates) et le nom complet de `ms` dans `createurs.yml`
 
 ### Étape 2 · Contenu
-- [ ] Toutes les fiches de l'inventaire
-- [ ] Captures d'écran au format commun, converties en WebP
+- [x] Toutes les fiches de l'inventaire (+ Glossaire IMD, Font-selector publié)
+- [x] Images de tous les outils, en WebP (visuels libres)
 - [ ] Récolte des outils ID460 (+ textes des élèves)
 
 ### Étape 3 · Design
@@ -190,24 +193,26 @@ Référence : https://specimens.eracom.ch/s3/space-mono/ (planche spécimen Spac
 
 **À faire**
 - [ ] Maquette (Figma) desktop + mobile : header, frises, filtres, fil d'Ariane, grille, carte, carte « bientôt », état vide
-- [ ] Tester la grille avec des visuels très différents (captures, illustrations, GIF)
-- [ ] Choisir la grotesque des descriptions et vérifier sa licence pour l'auto-hébergement
+- [ ] Tester la grille avec des visuels très différents (captures, illustrations, GIF) — à refaire avec les vraies images
+- [x] Choisir la grotesque des descriptions et vérifier sa licence pour l'auto-hébergement → Space Grotesk (OFL)
 
 ### Étape 4 · Intégration (1 jour)
-- [ ] `src/template.html` : grille responsive, cartes générées depuis les données injectées
-- [ ] Filtres 2 groupes + hash URL + compteur + état vide
-- [ ] Images `loading="lazy"` avec `width`/`height` ; vidéo : lien ou `<dialog>` avec embed
-- [ ] Chemins relatifs uniquement (site dans le sous-dossier `/tools/`)
-- [ ] Meta : title, description, image Open Graph, favicon
+- [x] `src/template.html` : grille responsive, cartes générées depuis les données injectées
+- [x] Filtres 2 groupes + hash URL + compteur + état vide
+- [x] Images `loading="lazy"` ; vidéo : lien séparé sur la carte
+- [ ] Images : `width`/`height` (le cadre 16:10 évite déjà les sauts de mise en page) ; vidéo en `<dialog>` si besoin (v2)
+- [x] Chemins relatifs uniquement (site dans le sous-dossier `/tools/`)
+- [x] Meta : title, description, og:title, favicon
+- [ ] Image Open Graph (`og:image`)
 
 ### Étape 5 · Mise en ligne et doc (2 h)
-- [ ] Push sur `main` → vérifier https://code.eracom-pedagogique.ch/tools/
+- [x] Push sur `main` → vérifier https://code.eracom-pedagogique.ch/tools/ (en ligne depuis le 13.12.2026 ; actions passées en Node 24)
 - [ ] Tests Safari / Chrome / Firefox / mobile, Lighthouse
-- [ ] `README.md` : « Ajouter un outil » en 4 étapes (fiche, image, build --check, push)
-- [ ] `AGENTS.md` : architecture + conventions (pas de CLAUDE.md : Claude Code lit AGENTS.md s'il est seul)
-- [ ] `README.md` section « Contribuer » : pull request pour les collègues
+- [x] `README.md` : « Ajouter un outil » en 4 étapes (fiche, image, build --check, push)
+- [x] `AGENTS.md` : architecture + conventions (pas de CLAUDE.md : Claude Code lit AGENTS.md s'il est seul)
+- [x] `README.md` section « Contribuer » : pull request pour les collègues
 - [ ] Guide élève « Ajouter ton outil » (fork → fiche + image → PR), en pas-à-pas avec captures
-- [ ] Modèle de PR (`.github/pull_request_template.md`) : case « je veux / ne veux pas que mon nom apparaisse », image fournie, description relue
-- [ ] Lien « Proposer un outil » dans le pied de page → guide
+- [x] Modèle de PR (`.github/pull_request_template.md`) : case « je veux / ne veux pas que mon nom apparaisse », image fournie, description relue
+- [x] Lien « Proposer un outil » dans le pied de page → README#ajouter-un-outil
 
 **Conseil** : commencer par l'étape 1 avec 3–4 vraies fiches. Le build qui vérifie les mots-clés évitera le désordre quand les collègues ajouteront des outils.
