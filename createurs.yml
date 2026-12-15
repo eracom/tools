@@ -7,6 +7,9 @@ ms:
 ac:
   nom: "AC"
   type: staff
+to:
+  nom: "TO"
+  type: staff
 eleves:
   nom: "Élèves"
   type: students
