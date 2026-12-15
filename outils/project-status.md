@@ -1,7 +1,7 @@
 ---
 id: project-status
 titre: "project-status"
-createurs: [ms]    # À VÉRIFIER
+createurs: [ms]
 mots-cles: [pedagogie]
 statut: a-venir
 note: description à compléter

@@ -1,7 +1,7 @@
 ---
 id: eval-tool
 titre: "eval-tool"
-createurs: [ms]    # À VÉRIFIER
+createurs: [ms]
 mots-cles: [pedagogie]
 statut: a-venir
 note: description à compléter
