@@ -2,6 +2,7 @@
 id: font-selector
 titre: "Font-selector"
 url: https://code.eracom-pedagogique.ch/font-selector/
+github: eracom/font-selector
 createurs: [ms]
 mots-cles: [typo]
 statut: en-ligne

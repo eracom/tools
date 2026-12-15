@@ -56,7 +56,8 @@ Le site est publié automatiquement à chaque push sur `main`. Sur une pull requ
 |---|---|---|
 | `id` | oui | identique au nom du fichier ; ne plus le changer une fois publié |
 | `titre` | oui | nom de l'outil |
-| `url` | si `en-ligne` | adresse de l'outil |
+| `url` | si `en-ligne` | adresse de l'outil en ligne |
+| `github` | non | dépôt GitHub (`proprietaire/depot`, ex. `eracom/font-selector`, ou l'adresse complète) → ajoute un bouton « Télécharger (ZIP) » de la branche principale. Pour un outil qui n'existe qu'en téléchargement, `github` peut remplacer `url` : la carte mène alors au dépôt. |
 | `createurs` | oui | une ou plusieurs clés de `createurs.yml` (`eleves` pour un outil choisi par les élèves) |
 | `mots-cles` | oui | une ou plusieurs clés de `mots-cles.yml` |
 | `statut` | oui | `en-ligne` ou `a-venir` (carte grisée « bientôt ») |

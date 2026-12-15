@@ -100,6 +100,10 @@ main .faisceau { top: 8rem; left: 0; width: 100%; height: min(70rem, 90%); }
 .meta button, .meta a, .tags button { position: relative; z-index: 1; }
 .lien-texte { background: none; border: 0; padding: 0; font-family: var(--mono); font-size: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; cursor: pointer; }
 .lien-texte:hover { background: var(--jaune); }
+.telecharger { display: flex; flex-wrap: wrap; gap: .4rem .9rem; align-items: baseline; font-family: var(--mono); font-size: .8125rem; }
+.telecharger a { position: relative; z-index: 1; }
+.telecharger a:first-child { font-weight: 700; background: var(--noir); color: var(--blanc); text-decoration: none; padding: .2rem .6rem; }
+.telecharger a:first-child:hover { background: var(--jaune); color: var(--noir); }
 .tags { display: flex; flex-wrap: wrap; gap: .35rem; }
 .tag { font-family: var(--mono); font-size: .75rem; background: var(--blanc); border: 1.5px solid var(--noir); padding: .05rem .45rem; cursor: pointer; }
 .tag:hover, .tag[aria-pressed="true"] { background: var(--jaune); }
@@ -185,9 +189,10 @@ function carte(o) {
   const visuel = o.image
     ? `<img src="${esc(o.image)}" alt="" loading="lazy" decoding="async">`
     : `<span class="remplace" aria-hidden="true">${esc(initiales)}</span>`;
-  const titre = bientot || !o.url
+  const lien = o.url || o.depot;   // sans version en ligne, la carte mène au dépôt GitHub
+  const titre = bientot || !lien
     ? esc(o.titre)
-    : `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.titre)} <span aria-hidden="true">↗</span></a>`;
+    : `<a href="${esc(lien)}" target="_blank" rel="noopener">${esc(o.titre)} <span aria-hidden="true">↗</span></a>`;
   const crea = o.createurs.map(c => `<button type="button" class="lien-texte" data-groupe="createurs" data-val="${esc(c)}">${esc(CREA[c]?.nom ?? c)}</button>`).join(', ');
   const meta = [
     o.auteur ? `<span>${esc(o.auteur)}</span>` : '',
@@ -195,12 +200,16 @@ function carte(o) {
     o.choisiPar ? `<span>choisi par ${esc(o.choisiPar)}</span>` : '',
     o.video ? `<a href="${esc(o.video)}" target="_blank" rel="noopener">▶ vidéo</a>` : '',
   ].filter(Boolean).join('<span aria-hidden="true">·</span>');
+  const telechargement = o.zip && !bientot
+    ? `<div class="telecharger"><a href="${esc(o.zip)}" download>↓ Télécharger (ZIP)</a>${o.url ? `<a href="${esc(o.depot)}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}</div>`
+    : '';
   const tags = o.motsCles.map(k => `<button type="button" class="tag" data-groupe="mots" data-val="${esc(k)}" aria-pressed="false">${esc(MOTS[k] ?? k)}</button>`).join('');
   return `<article class="carte${bientot ? ' bientot' : ''}" data-id="${esc(o.id)}" style="view-transition-name:c-${esc(o.id)}">
     <div class="cadre">${visuel}${bientot ? '<span class="etiquette">bientôt</span>' : ''}</div>
     <div class="ligne-titre"><h3>${titre}</h3><time datetime="${esc(o.date)}">${esc(fmtDate(o.date))}</time></div>
     <p class="desc">${esc(o.description)}</p>
     <div class="meta">${meta}</div>
+    ${telechargement}
     <div class="tags">${tags}</div>
   </article>`;
 }

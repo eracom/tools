@@ -19,12 +19,14 @@ DIST = ROOT / 'dist'
 STATUTS = {'en-ligne', 'a-venir'}
 TYPES = {'staff', 'students', 'other'}
 REQUIRED = ['id', 'titre', 'createurs', 'mots-cles', 'statut', 'date']
-OPTIONAL = ['url', 'auteur', 'choisi-par', 'video', 'note']
+OPTIONAL = ['url', 'github', 'auteur', 'choisi-par', 'video', 'note']
 IMG_EXT = ['.webp', '.jpg', '.jpeg', '.png', '.gif', '.avif']
 IMG_MAX_KO = 500
 DESC_MAX = 200
 ID_RE = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*$')
 URL_RE = re.compile(r'^https?://\S+$')
+# github : « proprietaire/depot » ou l'adresse complète du dépôt
+GITHUB_RE = re.compile(r'^(?:https?://github\.com/)?([A-Za-z0-9-]+)/([A-Za-z0-9._-]+?)(?:\.git)?/?$')
 
 errors, warnings, notes = [], [], []
 
@@ -106,7 +108,16 @@ def load_outils(mots, createurs):
         if statut not in STATUTS: errors.append(f'{n} : statut « {statut} » inconnu (attendu : {", ".join(sorted(STATUTS))})')
 
         url = fm.get('url')
-        if statut == 'en-ligne' and not url: errors.append(f'{n} : « url » obligatoire quand statut: en-ligne')
+        depot = zip_url = None
+        if fm.get('github'):
+            gm = GITHUB_RE.match(str(fm['github']).strip())
+            if gm:
+                depot = f'https://github.com/{gm.group(1)}/{gm.group(2)}'
+                zip_url = f'{depot}/archive/HEAD.zip'   # ZIP de la branche par défaut
+            else:
+                errors.append(f'{n} : github « {fm["github"]} » invalide (attendu : proprietaire/depot, ex. eracom/tools)')
+        if statut == 'en-ligne' and not url and not depot:
+            errors.append(f'{n} : « url » ou « github » obligatoire quand statut: en-ligne')
         for k in ('url', 'video'):
             if fm.get(k) and not URL_RE.match(str(fm[k])): errors.append(f'{n} : {k} « {fm[k]} » invalide (doit commencer par http:// ou https://)')
 
@@ -138,6 +149,7 @@ def load_outils(mots, createurs):
             id=tid, titre=str(fm.get('titre', '')), url=url, statut=statut,
             date=d.isoformat() if d else '', createurs=cr, motsCles=kw,
             auteur=fm.get('auteur'), choisiPar=fm.get('choisi-par'), video=fm.get('video'),
+            depot=depot, zip=zip_url,
             image=f'images/{img.name}' if img else None, description=body,
         ))
 

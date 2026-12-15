@@ -10,7 +10,7 @@ Site publié : https://code.eracom-pedagogique.ch/tools/ (dépôt : eracom/tools
 - Publication : GitHub Actions (`.github/workflows/pages.yml`) → GitHub Pages à chaque push sur `main`. Les pull requests ne font que `build.py --check`.
 - Le site est servi dans un sous-dossier (`/tools/`) : uniquement des chemins relatifs, jamais de lien commençant par `/`.
 - Filtres : deux groupes (mots-clés, créateurs). OU dans un groupe, ET entre les groupes. État dans le hash : `#mots-cles=a,b&createurs=c`. Tri : plus récents d'abord (`date`), outils `a-venir` à la fin.
-- Clic sur une carte = ouvre l'outil dans un nouvel onglet. Les boutons mots-clés / créateurs d'une carte activent le filtre.
+- Clic sur une carte = ouvre l'outil (`url`, sinon le dépôt GitHub) dans un nouvel onglet. Champ facultatif `github: proprietaire/depot` → `build.py` en tire `depot` et `zip` (`<depot>/archive/HEAD.zip`), affichés comme bouton « Télécharger (ZIP) » + lien GitHub. Les boutons mots-clés / créateurs d'une carte activent le filtre.
 
 ## Direction visuelle
 Référence : planche Space Mono de la typothèque, https://specimens.eracom.ch/s3/space-mono/
