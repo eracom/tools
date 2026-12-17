@@ -71,4 +71,4 @@ Un mot-clé ou un créateur qui n'existe pas encore : l'ajouter dans `mots-cles.
 
 ## Filtres et liens
 
-On filtre par mots-clés et par créateur : plusieurs mots-clés = l'un **ou** l'autre ; mots-clés et créateur se combinent (**et**). La sélection est gardée dans l'adresse, par exemple `#mots-cles=typo,video&createurs=eleves`, pour envoyer un lien filtré à une classe.
+On filtre par mot-clé et par créateur : un seul choix par groupe (cliquer un autre mot-clé remplace le précédent, recliquer le mot-clé actif l'annule) ; mot-clé et créateur se combinent (**et**). La sélection est gardée dans l'adresse, par exemple `#mots-cles=typo&createurs=eleves`, pour envoyer un lien filtré à une classe.

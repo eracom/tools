@@ -15,7 +15,7 @@
 - **Une fiche .md par outil**, images dans un dossier `images/`.
 - **Outils ID460** = outils existants choisis par les élèves.
 - **Publication** : GitHub Pages à chaque push sur `main` (domaine code.eracom-pedagogique.ch déjà réglé).
-- **Logique des filtres** : OU dans un groupe, ET entre les groupes — `(Vidéo OU Print) ET Élèves`.
+- **Logique des filtres** : un seul choix par groupe (non cumulatif, décidé le 17.12.2026), ET entre les groupes — `Vidéo ET Élèves`.
 - **Clic sur une carte** = ouvre l'outil directement (nouvel onglet). La vidéo est un petit lien à part sur la carte.
 - **Français seulement.**
 - **Enseignant·es affiché·es en nom complet** dans le filtre et sur les cartes.
@@ -122,14 +122,14 @@ Le filtre « Créateur » affiche : chaque enseignant·e (type `staff`), puis «
 ## 3. Filtres et URL
 
 - Deux rangées de boutons : **Mots-clés** et **Créateur**, plus « Tout » / « Réinitialiser ».
-- Logique : OU dans un groupe, ET entre les groupes.
+- Logique : un seul choix par groupe, ET entre les groupes.
 - Tri : plus récents d'abord (`date`).
 - Carte entière cliquable → outil dans un nouvel onglet ; lien vidéo séparé (n'ouvre pas l'outil).
 - Compteur : « 7 outils ». État vide : « Aucun outil pour cette combinaison » + bouton réinitialiser.
 - Les mots-clés sans résultat dans la sélection courante sont grisés (pas cachés).
 - URL en hash, comme le glossaire :
   `#mots-cles=pedagogie&createurs=ms`
-  `#mots-cles=video,print&createurs=eleves`
+  `#mots-cles=video&createurs=eleves`
   Lu au chargement, mis à jour à chaque clic (`history.replaceState`), réagit à `hashchange`.
 - Clic sur un mot-clé ou un nom **sur une carte** = active ce filtre.
 - Boutons accessibles : `aria-pressed`, focus visible ; transitions avec View Transitions si disponible (comme usecue, en fallback simple).

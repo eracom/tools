@@ -44,9 +44,9 @@ a { color: inherit; }
 .faisceau { position: absolute; z-index: -1; pointer-events: none; fill: var(--jaune); }
 
 /* En-tête */
-header { position: relative; isolation: isolate; padding: clamp(1.5rem, 4vw, 3rem) var(--marge) clamp(2rem, 5vw, 4rem); overflow: hidden; }
+header { position: relative; isolation: isolate; padding: clamp(.75rem, 2vw, 1.5rem) var(--marge) clamp(1.25rem, 3vw, 2.25rem); overflow: hidden; }
 header .faisceau { inset: auto 0 0 0; width: 100%; height: 75%; }
-h1 { font-family: var(--mono); font-weight: 400; font-size: clamp(3rem, 12.5vw, 11.5rem); line-height: .92; letter-spacing: -.03em; margin: 0 0 clamp(1.5rem, 4vw, 3rem); }
+h1 { font-family: var(--mono); font-weight: 400; font-size: clamp(3rem, 12.5vw, 11.5rem); line-height: .85; letter-spacing: -.03em; margin: 0 0 clamp(.75rem, 2vw, 1.5rem); }
 .intro { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem var(--marge); max-width: 70rem; }
 .intro p { margin: 0; }
 
@@ -130,7 +130,7 @@ footer p { margin: 0; }
   <h1>Eracom Tools</h1>
   <div class="intro">
     <p>Des outils créés par les enseignant·es de l'Eracom pour la production, la typographie et la pédagogie.</p>
-    <p>Et des outils choisis par les élèves dans le projet Digital Tool (ID460, 1<sup>re</sup> année). Filtre par mot-clé et par créateur ; l'adresse de la page garde ta sélection.</p>
+    <p>Filtre par mot-clé et par créateur ; l'adresse de la page garde ta sélection.</p>
   </div>
 </header>
 <div class="frise haut" aria-hidden="true"></div>
@@ -170,7 +170,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const fmtDate = d => d ? new Intl.DateTimeFormat('fr-CH', { month: 'short', year: 'numeric' }).format(new Date(d + 'T12:00')) : '';
 const DOSSIER = '<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M0 3a3 3 0 0 1 3-3h8l3 3h13a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3z"/></svg>';
 
-/* Correspondance : OU dans un groupe, ET entre les groupes */
+/* Correspondance : un choix par groupe (au plus), ET entre les groupes */
 const garde = (o, mots = etat.mots, crea = etat.createurs) =>
   (!mots.size || o.motsCles.some(k => mots.has(k))) && (!crea.size || o.createurs.some(c => crea.has(c)));
 
@@ -214,10 +214,10 @@ function carte(o) {
   </article>`;
 }
 
-/* URL : #mots-cles=typo,video&createurs=ms */
+/* URL : #mots-cles=typo&createurs=ms */
 function lireHash() {
   const p = new URLSearchParams(location.hash.slice(1));
-  const lire = (cle, ref) => new Set((p.get(cle) || '').split(',').filter(v => v in ref));
+  const lire = (cle, ref) => new Set((p.get(cle) || '').split(',').filter(v => v in ref).slice(0, 1));
   etat.mots = lire('mots-cles', MOTS);
   etat.createurs = lire('createurs', CREA);
 }
@@ -262,7 +262,10 @@ function transition(fn) {
 }
 function basculer(groupe, val) {
   transition(() => {
-    etat[groupe].has(val) ? etat[groupe].delete(val) : etat[groupe].add(val);
+    // un seul choix par groupe : un clic remplace le choix précédent, un clic sur le choix actif l'annule
+    const actif = etat[groupe].has(val);
+    etat[groupe].clear();
+    if (!actif) etat[groupe].add(val);
     ecrireHash(); afficher();
   });
 }
