@@ -15,7 +15,7 @@
 - **Une fiche .md par outil**, images dans un dossier `images/`.
 - **Outils ID460** = outils existants choisis par les élèves.
 - **Publication** : GitHub Pages à chaque push sur `main` (domaine code.eracom-pedagogique.ch déjà réglé).
-- **Logique des filtres** : un seul choix par groupe (non cumulatif, décidé le 17.12.2026), ET entre les groupes — `Vidéo ET Élèves`.
+- **Logique des filtres** (17.12.2026) : clic = un seul choix par groupe ; **Maj + clic** = combiner plusieurs choix ; logique **ET** partout — `Typo ET Print ET Élèves`. Sélection gardée dans l'URL.
 - **Clic sur une carte** = ouvre l'outil directement (nouvel onglet). La vidéo est un petit lien à part sur la carte.
 - **Français seulement.**
 - **Enseignant·es affiché·es en nom complet** dans le filtre et sur les cartes.
@@ -122,7 +122,7 @@ Le filtre « Créateur » affiche : chaque enseignant·e (type `staff`), puis «
 ## 3. Filtres et URL
 
 - Deux rangées de boutons : **Mots-clés** et **Créateur**, plus « Tout » / « Réinitialiser ».
-- Logique : un seul choix par groupe, ET entre les groupes.
+- Logique : clic = un seul choix par groupe ; Maj + clic = plusieurs ; ET partout.
 - Tri : plus récents d'abord (`date`).
 - Carte entière cliquable → outil dans un nouvel onglet ; lien vidéo séparé (n'ouvre pas l'outil).
 - Compteur : « 7 outils ». État vide : « Aucun outil pour cette combinaison » + bouton réinitialiser.

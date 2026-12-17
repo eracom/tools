@@ -217,7 +217,7 @@ function carte(o) {
   </article>`;
 }
 
-/* URL : #mots-cles=typo&createurs=ms */
+/* URL : #mots-cles=typo,print&createurs=ms */
 function lireHash() {
   const p = new URLSearchParams(location.hash.slice(1));
   const lire = (cle, ref) => new Set((p.get(cle) || '').split(',').filter(v => v in ref));

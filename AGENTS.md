@@ -9,7 +9,7 @@ Site publié : https://code.eracom-pedagogique.ch/tools/ (dépôt : eracom/tools
 - Sources : `outils/*.md` (en-tête YAML + description courte), `mots-cles.yml` (liste fermée), `createurs.yml` (clé → `nom`, `type` : staff | students | other). Les champs d'une fiche sont décrits dans `README.md`.
 - Publication : GitHub Actions (`.github/workflows/pages.yml`) → GitHub Pages à chaque push sur `main`. Les pull requests ne font que `build.py --check`.
 - Le site est servi dans un sous-dossier (`/tools/`) : uniquement des chemins relatifs, jamais de lien commençant par `/`.
-- Filtres : deux groupes (mots-clés, créateurs). Un seul choix par groupe (un clic remplace le précédent, un clic sur l'actif l'annule), ET entre les groupes. État dans le hash : `#mots-cles=a&createurs=c`. Tri : plus récents d'abord (`date`), outils `a-venir` à la fin.
+- Filtres : deux groupes (mots-clés, créateurs). Clic simple = un seul choix dans le groupe (remplace le précédent ; sur le seul choix actif, l'annule). Maj + clic = ajoute/retire un choix. Logique ET partout (dans un groupe et entre les groupes). État dans le hash : `#mots-cles=a,b&createurs=c`. Tri : plus récents d'abord (`date`), outils `a-venir` à la fin.
 - Clic sur une carte = ouvre l'outil (`url`, sinon le dépôt GitHub) dans un nouvel onglet. Champ facultatif `github: proprietaire/depot` → `build.py` en tire `depot` et `zip` (`<depot>/archive/HEAD.zip`), affichés comme bouton « Télécharger (ZIP) » + lien GitHub. Les boutons mots-clés / créateurs d'une carte activent le filtre.
 
 ## Direction visuelle
