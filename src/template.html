@@ -49,6 +49,7 @@ header .faisceau { inset: auto 0 0 0; width: 100%; height: 75%; }
 h1 { font-family: var(--mono); font-weight: 400; font-size: clamp(3rem, 12.5vw, 11.5rem); line-height: .85; letter-spacing: -.03em; margin: 0 0 clamp(.75rem, 2vw, 1.5rem); }
 .intro { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem var(--marge); max-width: 70rem; }
 .intro p { margin: 0; }
+kbd { font-family: var(--mono); font-size: .85em; border: 1.5px solid var(--noir); padding: 0 .3em; background: var(--blanc); }
 
 /* Filtres */
 .filtres { padding: 0 var(--marge); }
@@ -56,6 +57,7 @@ h1 { font-family: var(--mono); font-weight: 400; font-size: clamp(3rem, 12.5vw, 
 .rangee:last-child { border-bottom: var(--filet) solid var(--noir); }
 .rangee h2 { font-family: var(--mono); font-weight: 700; font-size: 1rem; margin: .45rem 0 0; }
 .boutons { display: flex; flex-wrap: wrap; gap: .5rem; }
+.filtre, .tag, .lien-texte { -webkit-user-select: none; user-select: none; }   /* Maj + clic ne sélectionne pas de texte */
 .filtre { font-family: var(--mono); font-size: .9375rem; background: var(--blanc); border: 2px solid var(--noir); padding: .3rem .7rem; cursor: pointer; line-height: 1.2; }
 .filtre .n { font-size: .75em; vertical-align: super; margin-left: .25em; }
 .filtre:hover { background: var(--noir); color: var(--blanc); }
@@ -130,7 +132,7 @@ footer p { margin: 0; }
   <h1>Eracom Tools</h1>
   <div class="intro">
     <p>Des outils créés par les élèves et enseignant·es de l'Eracom.</p>
-    <p>Filtre par mot-clé et par créateur ; l'adresse de la page garde ta sélection.</p>
+    <p>Filtre par mot-clé et par créateur ; <kbd>Maj</kbd>&nbsp;+&nbsp;clic pour en combiner plusieurs. L'adresse de la page garde ta sélection.</p>
   </div>
 </header>
 <div class="frise haut" aria-hidden="true"></div>
@@ -170,9 +172,10 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const fmtDate = d => d ? new Intl.DateTimeFormat('fr-CH', { month: 'short', year: 'numeric' }).format(new Date(d + 'T12:00')) : '';
 const DOSSIER = '<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M0 3a3 3 0 0 1 3-3h8l3 3h13a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3z"/></svg>';
 
-/* Correspondance : un choix par groupe (au plus), ET entre les groupes */
+/* Correspondance : l'outil doit avoir TOUS les choix actifs (ET dans un groupe et entre les groupes).
+   Un clic = un seul choix ; Maj + clic = ajoute ou retire un choix. */
 const garde = (o, mots = etat.mots, crea = etat.createurs) =>
-  (!mots.size || o.motsCles.some(k => mots.has(k))) && (!crea.size || o.createurs.some(c => crea.has(c)));
+  [...mots].every(k => o.motsCles.includes(k)) && [...crea].every(c => o.createurs.includes(c));
 
 /* Boutons de filtre */
 function boutons() {
@@ -217,7 +220,7 @@ function carte(o) {
 /* URL : #mots-cles=typo&createurs=ms */
 function lireHash() {
   const p = new URLSearchParams(location.hash.slice(1));
-  const lire = (cle, ref) => new Set((p.get(cle) || '').split(',').filter(v => v in ref).slice(0, 1));
+  const lire = (cle, ref) => new Set((p.get(cle) || '').split(',').filter(v => v in ref));
   etat.mots = lire('mots-cles', MOTS);
   etat.createurs = lire('createurs', CREA);
 }
@@ -260,12 +263,18 @@ function transition(fn) {
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (document.startViewTransition && !calme) document.startViewTransition(fn); else fn();
 }
-function basculer(groupe, val) {
+function basculer(groupe, val, cumul = false) {
   transition(() => {
-    // un seul choix par groupe : un clic remplace le choix précédent, un clic sur le choix actif l'annule
     const actif = etat[groupe].has(val);
-    etat[groupe].clear();
-    if (!actif) etat[groupe].add(val);
+    if (cumul) {
+      // Maj + clic : ajoute ce choix aux autres (ET), ou le retire s'il est déjà actif
+      actif ? etat[groupe].delete(val) : etat[groupe].add(val);
+    } else {
+      // clic simple : remplace le choix précédent ; sur le seul choix actif, l'annule
+      const seul = actif && etat[groupe].size === 1;
+      etat[groupe].clear();
+      if (!seul) etat[groupe].add(val);
+    }
     ecrireHash(); afficher();
   });
 }
@@ -278,7 +287,7 @@ document.getElementById('grille').innerHTML = OUTILS.map(carte).join('');
 lireHash(); afficher();
 document.addEventListener('click', e => {
   const b = e.target.closest('button[data-groupe]');
-  if (b) { basculer(b.dataset.groupe, b.dataset.val); return; }
+  if (b) { basculer(b.dataset.groupe, b.dataset.val, e.shiftKey); return; }
   if (e.target.closest('#reinit, #vide-reinit')) toutAfficher();
 });
 addEventListener('hashchange', () => { lireHash(); afficher(); });
