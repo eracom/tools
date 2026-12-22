@@ -1,3 +1,4 @@
+---
 id: sept-principes-design
 titre: "Les sept principes de design d'interaction selon Don Norman"
 url: https://github.com/eracom-id432/sept-principes-design.git/
